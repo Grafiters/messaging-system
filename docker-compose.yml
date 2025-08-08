@@ -1,0 +1,34 @@
+# version: '3.8'
+
+services:
+  db:
+    image: postgres:13-alpine
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: Admin
+      POSTGRES_PASSWORD: Admin123!*
+    networks:
+      - app_network
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    env_file:
+      - ./file.env
+    ports:
+      - "8080:8080"
+    command: "./api"
+    networks:
+      - app_network
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+networks:
+  app_network:
+    driver: bridge
+volumes:
+  minio_storage:
